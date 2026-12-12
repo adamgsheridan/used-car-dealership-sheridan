@@ -20,7 +20,7 @@ export async function submitReview(req, res, next) {
 
 export async function removeReview(req, res, next) {
     try {
-        const { reviewId, id: vahicleId } = req.params;
+        const { reviewId, id: vehicleId } = req.params;
         const review = await getReviewById(reviewId);
 
         if (!review) {

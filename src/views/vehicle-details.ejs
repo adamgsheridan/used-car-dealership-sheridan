@@ -31,7 +31,7 @@
             <div class="review-card">
                 <p><strong><%= review.first_name %> <%= review.last_name %></strong> - <%= review.rating %>/5</p>
                 <p><%= review.comment %></p>
-                <% if (user && user.id === review.user_id) { %>
+                <% if (user && (user.id === review.user_id || user.role === 'admin')) { %>
                     <form action="/vehicle/<%= vehicle.id %>/reviews/<%=review.id %>/delete" method="POST">
                         <button type="submit" class="btn-small">Delete</button>
                     </form>
@@ -54,7 +54,7 @@
                 <label for="comment">Comment</label>
                 <textarea name="comment" id="comment" required minlength="1"></textarea>
                 
-                <button class="submit-btn" type="submit" class="btn">Submit Review</button>
+                <button class="submit-btn" type="submit">Submit Review</button>
             </form>
         <% } else { %>
             <p><a href="/login">Log in</a> to leave a review.</p>

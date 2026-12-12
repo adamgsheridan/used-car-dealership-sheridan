@@ -1,8 +1,11 @@
 import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import session from 'express-session';
+
 import routes from './src/controllers/routes.js';
+import { setupDatabase, testConnection } from './src/models/setup.js';
+
+import session from 'express-session';
 import { notFoundHandler, errorHandler } from './src/middleware/errorHandler.js';
 
 const app = express();
@@ -37,6 +40,8 @@ app.use('/', routes);
 app.use(notFoundHandler);
 app.use(errorHandler);
 
-app.listen(PORT, () => {
+app.listen(PORT, async () => {
+    await setupDatabase();
+    await testConnection();
     console.log(`Server is running at http://127.0.0.1:${PORT}`);
 });

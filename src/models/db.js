@@ -9,4 +9,8 @@ const pool = new Pool({
     }
 });
 
+pool.on('error', (err) => {
+    console.error('Unexpected database error:', err.message);
+});
+
 export default pool;
