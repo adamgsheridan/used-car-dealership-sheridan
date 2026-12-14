@@ -5,7 +5,7 @@ import { showSignupForm, handleSignup, showLoginForm, handleLogin, handleLogout 
 import { submitReview, removeReview } from './reviews.js';
 import { isLoggedIn, isEmployee } from '../middleware/auth.js';
 import { showServiceRequestForm, handleServiceRequest, showMyServiceRequests, showManageServiceRequests, handleUpdateStatus } from './serviceRequests.js';
-import { showContactForm, handleContactForm } from './contact.js';
+import { showContactForm, handleContactForm, showContactMessages, handleToggleMessageRead } from './contact.js';
 import { showDashboardHome } from './dashboard.js';
 import { showModerateReviews, moderateDeleteReview } from './reviews.js';
 
@@ -37,5 +37,7 @@ router.get('/dashboard/reviews', isEmployee, showModerateReviews);
 router.post('/dashboard/reviews/:reviewId/delete', isEmployee, moderateDeleteReview);
 router.get('/dashboard/service-requests-admin', isEmployee, showManageServiceRequests);
 router.post('/dashboard/service-requests-admin/:id/status', isEmployee, handleUpdateStatus);
+router.get('/dashboard/contact-messages', isEmployee, showContactMessages);
+router.post('/dashboard/contact-messages/:id/read', isEmployee, handleToggleMessageRead);
 
 export default router;
