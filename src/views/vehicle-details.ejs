@@ -30,10 +30,18 @@
 
         <% reviews.forEach(review => { %>
             <div class="review-card">
-                <p><strong><%= review.first_name %> <%= review.last_name %></strong> - <%= review.rating %>/5</p>
+                <p>
+                    <strong><%= review.first_name %> <%= review.last_name %></strong> - <%= review.rating %>/5
+                    <% if (new Date(review.updated_at) - new Date(review.created_at) > 1000) { %>
+                        <span class="text-secondary">(edited)</span>
+                    <% } %>
+                </p>
                 <p><%= review.comment %></p>
+                <% if (user && user.id === review.user_id) { %>
+                    <a href="/vehicle/<%= vehicle.id %>/reviews/<%= review.id %>/edit" class="btn-small">Edit</a>
+                <% } %>
                 <% if (user && (user.id === review.user_id || user.role === 'admin')) { %>
-                    <form action="/vehicle/<%= vehicle.id %>/reviews/<%=review.id %>/delete" method="POST">
+                    <form action="/vehicle/<%= vehicle.id %>/reviews/<%= review.id %>/delete" method="POST" style="display: inline;">
                         <button type="submit" class="btn-small">Delete</button>
                     </form>
                 <% } %>
@@ -42,19 +50,22 @@
 
         <% if (user) { %>
             <h3>Leave a Review</h3>
+
+            <% if (error) { %>
+                <p class="form-error"><%= error %></p>
+            <% } %>
+
             <form action="/vehicle/<%= vehicle.id %>/reviews" method="POST" class="review-form">
                 <label for="rating">Rating</label>
                 <select name="rating" id="rating" required>
-                    <option value="5">5 - Excellent</option>
-                    <option value="4">4 - Good</option>
-                    <option value="3">3 - Average</option>
-                    <option value="2">2 - Poor</option>
-                    <option value="1">1 - Terrible</option>
+                    <% [[5, 'Excellent'], [4, 'Good'], [3, 'Average'], [2, 'Poor'], [1, 'Terrible']].forEach(([value, label]) => { %>
+                        <option value="<%= value %>" <%= String(reviewValues.rating) === String(value) ? 'selected' : '' %>><%= value %> - <%= label %></option>
+                    <% }); %>
                 </select>
 
                 <label for="comment">Comment</label>
-                <textarea name="comment" id="comment" required minlength="1"></textarea>
-                
+                <textarea name="comment" id="comment" required minlength="1" maxlength="1000"><%= reviewValues.comment %></textarea>
+
                 <button class="submit-btn" type="submit">Submit Review</button>
             </form>
         <% } else { %>

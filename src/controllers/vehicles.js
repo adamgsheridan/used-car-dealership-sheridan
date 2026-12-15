@@ -30,19 +30,36 @@ export async function showInventory(req, res, next) {
     }
 }
 
+// Shows a vehicle's page. Used by the page itself and by the review forms,
+// which show it again with an error and the visitor's text if they mistype.
+export async function renderVehicleDetail(res, id, { error = null, reviewValues = null } = {}) {
+    const vehicle = await getVehicleById(id);
+
+    if (!vehicle) {
+        return res.status(404).render('errors/404');
+    }
+
+    const images = await getImagesByVehicleId(id);
+    const reviews = await getReviewsByVehicleId(id);
+
+    return res.status(error ? 400 : 200).render('vehicle-details', {
+        vehicle,
+        images,
+        reviews,
+        error,
+        reviewValues: reviewValues || { rating: '5', comment: '' }
+    });
+}
+
 export async function showVehicleDetail(req, res, next) {
     try {
         const id = parseId(req.params.id);
-        const vehicle = id ? await getVehicleById(id) : null;
 
-        if (!vehicle) {
+        if (!id) {
             return res.status(404).render('errors/404');
         }
 
-        const images = await getImagesByVehicleId(id);
-        const reviews = await getReviewsByVehicleId(id);
-
-        res.render('vehicle-details', { vehicle, images, reviews });
+        await renderVehicleDetail(res, id);
     } catch (err) {
         next(err);
     }

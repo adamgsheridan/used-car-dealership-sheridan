@@ -9,7 +9,7 @@ import {
     showManageCategories, handleCreateCategory, handleRenameCategory, handleDeleteCategory
 } from './categories.js';
 import { showSignupForm, handleSignup, showLoginForm, handleLogin, handleLogout } from './auth.js';
-import { submitReview, removeReview } from './reviews.js';
+import { submitReview, removeReview, showEditReviewForm, handleEditReview } from './reviews.js';
 import { isLoggedIn, isEmployee, isAdmin } from '../middleware/auth.js';
 import { showServiceRequestForm, handleServiceRequest, showMyServiceRequests, showManageServiceRequests, handleUpdateStatus, showServiceRequestDetail, handleAddNote } from './serviceRequests.js';
 import { showManageUsers, handleChangeRole } from './users.js';
@@ -31,6 +31,8 @@ router.post('/login', handleLogin);
 router.post('/logout', handleLogout);
 router.get('/vehicle/:id', showVehicleDetail);
 router.post('/vehicle/:id/reviews', isLoggedIn, submitReview);
+router.get('/vehicle/:id/reviews/:reviewId/edit', isLoggedIn, showEditReviewForm);
+router.post('/vehicle/:id/reviews/:reviewId/edit', isLoggedIn, handleEditReview);
 router.post('/vehicle/:id/reviews/:reviewId/delete', isLoggedIn, removeReview);
 router.get('/service-requests', isLoggedIn, showServiceRequestForm);
 router.post('/service-requests', isLoggedIn, handleServiceRequest);

@@ -1,0 +1,27 @@
+<%- include('../partials/header') %>
+<main>
+    <div class="auth-form">
+        <h1>Edit Your Review</h1>
+        <p class="text-secondary"><%= vehicle.year %> <%= vehicle.make %> <%= vehicle.model %></p>
+
+        <% errors.forEach(error => { %>
+            <p class="form-error"><%= error %></p>
+        <% }); %>
+
+        <form action="/vehicle/<%= vehicle.id %>/reviews/<%= review.id %>/edit" method="POST">
+            <label for="rating">Rating</label>
+            <select name="rating" id="rating" required>
+                <% [[5, 'Excellent'], [4, 'Good'], [3, 'Average'], [2, 'Poor'], [1, 'Terrible']].forEach(([value, label]) => { %>
+                    <option value="<%= value %>" <%= String(values.rating) === String(value) ? 'selected' : '' %>><%= value %> - <%= label %></option>
+                <% }); %>
+            </select>
+
+            <label for="comment">Comment</label>
+            <textarea name="comment" id="comment" required minlength="1" maxlength="1000"><%= values.comment %></textarea>
+
+            <button type="submit" class="btn">Save Changes</button>
+        </form>
+        <p><a href="/vehicle/<%= vehicle.id %>">Cancel</a></p>
+    </div>
+</main>
+<%- include('../partials/footer') %>

@@ -46,3 +46,13 @@ export async function getAllReviews() {
     
     return result.rows;
 }
+export async function updateReview(id, { rating, comment }) {
+    const result = await pool.query(`
+        UPDATE reviews
+        SET rating = $1, comment = $2, updated_at = NOW()
+        WHERE id = $3
+        RETURNING *
+    `, [rating, comment, id]);
+
+    return result.rows[0];
+}
