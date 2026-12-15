@@ -1,7 +1,6 @@
 -- Used car dealership schema.
--- Safe to run on every server start: every statement is IF NOT EXISTS.
--- All tables live in the "dealership" schema (created by setup.js) so they
--- never collide with the tables from the practice project in the same database.
+-- Safe to run on every server start: creating tables is IF NOT EXISTS and the upgrade steps at the end are repeatable.
+-- Run this against a database that is used only for the dealership site.
 
 CREATE TABLE IF NOT EXISTS users (
     id            SERIAL PRIMARY KEY,
@@ -59,8 +58,8 @@ CREATE TABLE IF NOT EXISTS service_requests (
     user_id      INTEGER   NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     vehicle_id   INTEGER   REFERENCES vehicles(id) ON DELETE SET NULL,
     description  TEXT      NOT NULL,
-    status       VARCHAR(20) NOT NULL DEFAULT 'pending'
-                 CHECK (status IN ('pending', 'in_progress', 'completed', 'cancelled')),
+    status       VARCHAR(20) NOT NULL DEFAULT 'submitted'
+                 CHECK (status IN ('submitted', 'in_progress', 'completed', 'cancelled')),
     requested_at TIMESTAMP NOT NULL DEFAULT NOW(),
     updated_at   TIMESTAMP NOT NULL DEFAULT NOW()
 );
@@ -96,3 +95,19 @@ CREATE INDEX IF NOT EXISTS idx_vehicles_category   ON vehicles(category_id);
 CREATE INDEX IF NOT EXISTS idx_images_vehicle      ON vehicle_images(vehicle_id);
 CREATE INDEX IF NOT EXISTS idx_reviews_vehicle     ON reviews(vehicle_id);
 CREATE INDEX IF NOT EXISTS idx_requests_user       ON service_requests(user_id);
+
+-- Upgrade for databases created before the statuses were renamed
+-- ('pending' became 'submitted'). Does nothing on a new database.
+ALTER TABLE service_requests DROP CONSTRAINT IF EXISTS service_requests_status_check;
+UPDATE service_requests SET status = 'submitted' WHERE status = 'pending';
+ALTER TABLE service_requests ALTER COLUMN status SET DEFAULT 'submitted';
+ALTER TABLE service_requests ADD CONSTRAINT service_requests_status_check
+    CHECK (status IN ('submitted', 'in_progress', 'completed', 'cancelled'));
+
+-- Requests made before history tracking get a starting history entry.
+INSERT INTO service_request_history (service_request_id, status, changed_by, changed_at)
+SELECT sr.id, sr.status, sr.user_id, sr.requested_at
+FROM service_requests sr
+WHERE NOT EXISTS (
+    SELECT 1 FROM service_request_history h WHERE h.service_request_id = sr.id
+);

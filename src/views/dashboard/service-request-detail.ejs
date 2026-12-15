@@ -1,0 +1,69 @@
+<%- include('../partials/header') %>
+<main>
+    <div class="dashboard">
+        <h1>Service Request #<%= request.id %></h1>
+        <a href="/dashboard/service-requests-admin" class="btn">Back to Service Requests</a>
+
+        <div class="request-card">
+            <p>
+                <strong><%= request.first_name %> <%= request.last_name %></strong>
+                (<a href="mailto:<%= request.email %>"><%= request.email %></a>)
+            </p>
+            <p><strong>Vehicle:</strong> <%= request.vehicle_id ? `${request.year} ${request.make} ${request.model}` : 'General request' %></p>
+            <p><%= request.description %></p>
+            <p class="text-secondary">Submitted <%= new Date(request.requested_at).toLocaleString() %></p>
+
+            <form action="/dashboard/service-requests-admin/<%= request.id %>/status" method="POST">
+                <input type="hidden" name="from" value="detail">
+                <label for="status">Status</label>
+                <select name="status" id="status">
+                    <% statuses.forEach(status => { %>
+                        <option value="<%= status %>" <%= request.status === status ? 'selected' : '' %>><%= statusLabel(status) %></option>
+                    <% }); %>
+                </select>
+                <button type="submit" class="btn-small">Update</button>
+            </form>
+        </div>
+
+        <h2>History</h2>
+        <ul class="status-history">
+            <% history.forEach(entry => { %>
+                <li>
+                    <%= statusLabel(entry.status) %>
+                    <span class="text-secondary">
+                        - <%= new Date(entry.changed_at).toLocaleString() %>
+                        <% if (entry.first_name) { %>by <%= entry.first_name %> <%= entry.last_name %><% } %>
+                    </span>
+                </li>
+            <% }); %>
+        </ul>
+
+        <h2>Notes</h2>
+        <p class="text-secondary">Notes are only visible to employees.</p>
+
+        <% if (error) { %>
+            <p class="form-error"><%= error %></p>
+        <% } %>
+
+        <form action="/dashboard/service-requests-admin/<%= request.id %>/notes" method="POST" class="review-form">
+            <label for="note">Add a note</label>
+            <textarea name="note" id="note" required maxlength="1000"></textarea>
+            <button type="submit" class="submit-btn">Add Note</button>
+        </form>
+
+        <% if (notes.length === 0) { %>
+            <p>No notes yet.</p>
+        <% } %>
+
+        <% notes.forEach(note => { %>
+            <div class="review-card">
+                <p><%= note.note %></p>
+                <p class="text-secondary">
+                    <%= note.first_name ? `${note.first_name} ${note.last_name}` : 'Former employee' %>
+                    - <%= new Date(note.created_at).toLocaleString() %>
+                </p>
+            </div>
+        <% }); %>
+    </div>
+</main>
+<%- include('../partials/footer') %>

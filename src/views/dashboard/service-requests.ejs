@@ -7,17 +7,27 @@
             <p>You haven't submitted any service requests yet.</p>
         <% } %>
 
-        <% requests.forEach(req => { %>
+        <% requests.forEach(request => { %>
             <div class="request-card">
                 <p>
-                    <strong><%= req.vehicle_id ? `${req.year} ${req.make} ${req.model}` : 'General Request' %></strong>
-                    - <span class="status-badge status-<%= req.status %>"><%= req.status %></span>
+                    <strong><%= request.vehicle_id ? `${request.year} ${request.make} ${request.model}` : 'General Request' %></strong>
+                    - <span class="status-badge status-<%= request.status %>"><%= statusLabel(request.status) %></span>
                 </p>
-                <p><%= req.description %></p>
-                <p class="text-secondary">Submitted <%= new Date(req.requested_at).toLocaleDateString() %></p>
+                <p><%= request.description %></p>
+                <p class="text-secondary">Submitted <%= new Date(request.requested_at).toLocaleDateString() %></p>
+
+                <h3>History</h3>
+                <ul class="status-history">
+                    <% (historyByRequest[request.id] || []).forEach(entry => { %>
+                        <li>
+                            <%= statusLabel(entry.status) %>
+                            <span class="text-secondary">- <%= new Date(entry.changed_at).toLocaleString() %></span>
+                        </li>
+                    <% }); %>
+                </ul>
             </div>
         <% }); %>
-        <a href="/service-requests/" class="btn">Request New Service</a>
+        <a href="/service-requests" class="btn">Request New Service</a>
     </div>
 </main>
 <%- include('../partials/footer') %>

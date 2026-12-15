@@ -18,7 +18,8 @@ body {
     text-align: center;
 }
 
-header, footer {
+header,
+footer {
     background-color: var(--color-header-footer);
     color: var(--color-background);
     padding: 1rem;
@@ -56,9 +57,12 @@ nav a:hover {
     justify-content: center;
     gap: 1.5rem;
     padding: 1.5rem;
-    h2, p {
+
+    h2,
+    p {
         text-align: center;
     }
+
     img {
         width: 100%;
         max-width: 400px;
@@ -75,6 +79,7 @@ nav a:hover {
     display: flex;
     flex-direction: column;
     max-width: 600px;
+
     a {
         text-decoration: none;
         color: var(--color-accent);
@@ -91,6 +96,7 @@ nav a:hover {
     align-items: center;
     padding: 0 1.5rem;
     margin-bottom: 1.5rem;
+
     select {
         padding: 0.4rem 0.8rem;
         border-radius: 6px;
@@ -115,6 +121,7 @@ nav a:hover {
         display: grid;
         grid-template-columns: 1fr;
     }
+
     button {
         max-width: fit-content;
         margin: 0.75rem auto 0;
@@ -127,9 +134,11 @@ nav a:hover {
         cursor: pointer;
         transition: background-color 0.2s ease;
     }
+
     button:hover {
         background-color: var(--color-button-hover);
     }
+
     a {
         text-decoration: none;
         color: var(--color-accent);
@@ -155,6 +164,7 @@ nav a:hover {
     text-align: center;
     display: grid;
     align-items: center;
+
     a {
         color: var(--color-accent);
         text-decoration: none;
@@ -223,6 +233,7 @@ nav a:hover {
     border-radius: 4px;
     padding: 5px 10px;
 }
+
 .logout-btn:hover {
     background-color: var(--color-text);
     color: var(--color-button)
@@ -234,7 +245,8 @@ nav a:hover {
     margin-top: 1rem;
 }
 
-.admin-table th, .admin-table td {
+.admin-table th,
+.admin-table td {
     text-align: left;
     padding: 0.6rem;
     border-bottom: 1px solid #E5E7EB;
@@ -247,4 +259,39 @@ nav a:hover {
 a {
     text-decoration: none;
     color: var(--color-accent);
+}
+
+/* Service request status badges */
+.status-badge {
+    display: inline-block;
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    background: #e5e7eb;
+    color: #1f2937;
+}
+
+.status-submitted {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.status-in_progress {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-completed {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-cancelled {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.status-history {
+    margin: 0.5rem 0 1rem 1.25rem;
 }
