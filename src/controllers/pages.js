@@ -11,14 +11,6 @@ export async function showHome(req, res, next) {
     }
 }
 
-export function showFinancing(req, res) {
-    res.render('financing');
-}
-
-export function showTradein(req, res) {
-    res.render('tradein');
-}
-
 export function showAbout(req, res) {
     res.render('about');
 }

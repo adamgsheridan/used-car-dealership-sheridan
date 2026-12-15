@@ -1,5 +1,5 @@
 import express from 'express';
-import { showHome, showFinancing, showTradein, showAbout } from './pages.js';
+import { showHome, showAbout } from './pages.js';
 import {
     showInventory, showVehicleDetail, showManageVehicles, showEditVehicleForm, handleEditVehicle,
     showNewVehicleForm, handleCreateVehicle, handleDeleteVehicle,
@@ -27,8 +27,6 @@ const contactLimiter = rateLimit({ windowMs: 60 * MINUTE, max: 10 });
 
 router.get('/', showHome);
 router.get('/inventory', showInventory);
-router.get('/financing', showFinancing);
-router.get('/tradein', showTradein);
 router.get('/about', showAbout);
 router.get('/signup', showSignupForm);
 router.post('/signup', signupLimiter, handleSignup);

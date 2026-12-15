@@ -1,6 +1,6 @@
 # Sherdog's Used Car Dealership
 
-**Live site:** _add your Render URL here_
+**Live site:** https://used-car-dealership-sheridan.onrender.com/
 
 ## Project Description
 
@@ -143,7 +143,6 @@ public/                       CSS and vehicle images
 
 - Vehicle images are added by URL or path (for example `/images/vehicles/camry.jpg`); there is no file upload.
 - "Featured vehicles" on the home page are the four newest vehicles that are available, not hand-picked by the owner.
-- The Financing, Trade-in, and About pages are placeholders with no real content yet.
 - Employee notes on service requests are visible to staff only; customers cannot reply to them.
 - The site does not send email (contact messages and request updates stay on the site), and there is no password reset, email verification, or account deletion.
 - The inventory can be filtered by category only; there is no search, sorting, or pagination.
