@@ -12,6 +12,7 @@ import { showSignupForm, handleSignup, showLoginForm, handleLogin, handleLogout 
 import { submitReview, removeReview } from './reviews.js';
 import { isLoggedIn, isEmployee, isAdmin } from '../middleware/auth.js';
 import { showServiceRequestForm, handleServiceRequest, showMyServiceRequests, showManageServiceRequests, handleUpdateStatus, showServiceRequestDetail, handleAddNote } from './serviceRequests.js';
+import { showManageUsers, handleChangeRole } from './users.js';
 import { showContactForm, handleContactForm, showContactMessages, handleToggleMessageRead } from './contact.js';
 import { showDashboardHome } from './dashboard.js';
 import { showModerateReviews, moderateDeleteReview } from './reviews.js';
@@ -46,6 +47,8 @@ router.post('/dashboard/vehicles/:id/delete', isAdmin, handleDeleteVehicle);
 router.post('/dashboard/vehicles/:id/images', isAdmin, handleAddImage);
 router.post('/dashboard/vehicles/:id/images/:imageId/delete', isAdmin, handleDeleteImage);
 router.post('/dashboard/vehicles/:id/images/:imageId/primary', isAdmin, handleSetPrimaryImage);
+router.get('/dashboard/users', isAdmin, showManageUsers);
+router.post('/dashboard/users/:id/role', isAdmin, handleChangeRole);
 router.get('/dashboard/categories', isAdmin, showManageCategories);
 router.post('/dashboard/categories', isAdmin, handleCreateCategory);
 router.post('/dashboard/categories/:id/edit', isAdmin, handleRenameCategory);

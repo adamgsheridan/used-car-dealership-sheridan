@@ -1,0 +1,62 @@
+<%- include('../partials/header') %>
+<main>
+    <div class="dashboard">
+        <h1>Manage Users</h1>
+        <a href="/dashboard" class="btn">Back to Dashboard</a>
+
+        <p>
+            Show:
+            <a href="/dashboard/users">All</a>
+            <% roles.forEach(role => { %>
+                | <a href="/dashboard/users?role=<%= role %>"><%= roleLabel(role) %>s</a>
+            <% }); %>
+        </p>
+
+        <% if (error) { %>
+            <p class="form-error"><%= error %></p>
+        <% } %>
+
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Joined</th>
+                    <th>Reviews</th>
+                    <th>Service requests</th>
+                    <th>Role</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% users.forEach(account => { %>
+                    <tr>
+                        <td><%= account.first_name %> <%= account.last_name %></td>
+                        <td><%= account.email %></td>
+                        <td><%= new Date(account.created_at).toLocaleDateString() %></td>
+                        <td><%= account.review_count %></td>
+                        <td><%= account.request_count %></td>
+                        <td>
+                            <% if (user && account.id === user.id) { %>
+                                <%= roleLabel(account.role) %> (you)
+                            <% } else { %>
+                                <form action="/dashboard/users/<%= account.id %>/role" method="POST">
+                                    <select name="role">
+                                        <% roles.forEach(role => { %>
+                                            <option value="<%= role %>" <%= account.role === role ? 'selected' : '' %>><%= roleLabel(role) %></option>
+                                        <% }); %>
+                                    </select>
+                                    <button type="submit" class="btn-small">Change</button>
+                                </form>
+                            <% } %>
+                        </td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+
+        <% if (users.length === 0) { %>
+            <p>No users found.</p>
+        <% } %>
+    </div>
+</main>
+<%- include('../partials/footer') %>
