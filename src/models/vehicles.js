@@ -153,3 +153,22 @@ export async function setPrimaryVehicleImage(vehicleId, imageId) {
         return true;
     });
 }
+
+// The newest vehicles that are still for sale, for the home page.
+export async function getFeaturedVehicles(limit = 4) {
+    const result = await pool.query(`
+        SELECT vehicles.*,
+            categories.name AS category_name,
+            vehicle_images.image_url
+        FROM vehicles
+        LEFT JOIN categories ON vehicles.category_id = categories.id
+        LEFT JOIN vehicle_images
+            ON vehicles.id = vehicle_images.vehicle_id
+            AND vehicle_images.is_primary = true
+        WHERE vehicles.is_available = true
+        ORDER BY vehicles.created_at DESC, vehicles.id DESC
+        LIMIT $1
+    `, [limit]);
+
+    return result.rows;
+}

@@ -1,5 +1,14 @@
-export function showHome(req, res) {
-    res.render('home');
+import { getFeaturedVehicles, getAllCategories } from '../models/vehicles.js';
+
+export async function showHome(req, res, next) {
+    try {
+        const vehicles = await getFeaturedVehicles();
+        const categories = await getAllCategories();
+
+        res.render('home', { vehicles, categories });
+    } catch (err) {
+        next(err);
+    }
 }
 
 export function showFinancing(req, res) {

@@ -1,6 +1,40 @@
 <%- include('partials/header') %>
 <main>
-    <h1>Home Page!</h1>
-    <p>Welcome to Sherdog's Used Car Dealership.</p>
+    <div class="inventory-title">
+        <h1>Welcome to Sherdog's Used Car Dealership</h1>
+        <p>Quality pre-owned trucks, vans, cars, and SUVs. Browse our inventory, read reviews from other customers, and book service for your vehicle.</p>
+
+        <% if (categories.length > 0) { %>
+            <p>
+                Shop by category:
+                <% categories.forEach((cat, index) => { %>
+                    <a href="/inventory?category=<%= encodeURIComponent(cat.name) %>"><%= cat.name %></a><%= index < categories.length - 1 ? ' | ' : '' %>
+                <% }); %>
+            </p>
+        <% } %>
+
+        <h2>Featured Vehicles</h2>
+
+        <% if (vehicles.length === 0) { %>
+            <p>No vehicles are available right now. Please check back soon!</p>
+        <% } %>
+
+        <div class="vehicle-grid">
+            <% vehicles.forEach(vehicle => { %>
+                <div class="vehicle-card">
+                    <a href="/vehicle/<%= vehicle.id %>">
+                        <img src="<%= vehicle.image_url || '/images/vehicles/imageComingSoon.jpg' %>"
+                            alt="<%= vehicle.year %> <%= vehicle.make %> <%= vehicle.model %>"
+                            class="vehicle-image">
+                        <h2><%= vehicle.year %> <%= vehicle.make %> <%= vehicle.model %></h2>
+                    </a>
+                    <p class="text-secondary"><%= vehicle.category_name || 'Uncategorized' %></p>
+                    <p>$<%= vehicle.price %></p>
+                </div>
+            <% }); %>
+        </div>
+
+        <p><a href="/inventory" class="btn">See All Vehicles</a></p>
+    </div>
 </main>
 <%- include('partials/footer') %>
