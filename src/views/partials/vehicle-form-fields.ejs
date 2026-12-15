@@ -1,0 +1,38 @@
+<label for="make">Make</label>
+<input type="text" id="make" name="make" value="<%= values.make %>" required maxlength="50">
+
+<label for="model">Model</label>
+<input type="text" id="model" name="model" value="<%= values.model %>" required maxlength="50">
+
+<label for="year">Year</label>
+<input type="number" id="year" name="year" value="<%= values.year %>" required min="1900" max="<%= new Date().getFullYear() + 1 %>">
+
+<label for="price">Price</label>
+<input type="number" step="0.01" min="0" id="price" name="price" value="<%= values.price %>" required>
+
+<label for="mileage">Mileage</label>
+<input type="number" min="0" id="mileage" name="mileage" value="<%= values.mileage %>">
+
+<label for="categoryId">Category</label>
+<select name="categoryId" id="categoryId">
+    <option value="">Uncategorized</option>
+    <% categories.forEach(cat => { %>
+        <option value="<%= cat.id %>" <%= String(values.categoryId) === String(cat.id) ? 'selected' : '' %>>
+            <%= cat.name %>
+        </option>
+    <% }); %>
+</select>
+
+<label for="description">Description</label>
+<textarea name="description" id="description" maxlength="2000"><%= values.description %></textarea>
+
+<label>
+    <input type="checkbox" name="isAvailable" style="width: auto;" <%= values.isAvailable ? 'checked' : '' %>>
+    Available for sale
+</label>
+
+<% if (showImageUrl) { %>
+    <label for="imageUrl">Image URL (optional)</label>
+    <input type="text" id="imageUrl" name="imageUrl" value="<%= values.imageUrl %>" maxlength="255"
+        placeholder="/images/vehicles/example.jpg or https://...">
+<% } %>

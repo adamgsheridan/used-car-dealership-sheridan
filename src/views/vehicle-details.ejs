@@ -14,6 +14,7 @@
         </div>
 
         <p class="price">$<%= vehicle.price %></p>
+        <% if (!vehicle.is_available) { %><span class="status-badge status-cancelled">Unavailable</span><% } %>
         <p><strong>Mileage:</strong> <%= vehicle.mileage %> miles</p>
         <p><%= vehicle.description %></p>
 

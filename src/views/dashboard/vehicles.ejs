@@ -3,6 +3,9 @@
     <div class="dashboard">
         <h1>Manage Vehicles</h1>
         <a href="/dashboard" class="btn">Back to Dashboard</a>
+        <% if (user && user.role === 'admin') { %>
+            <a href="/dashboard/vehicles/new" class="btn">Add Vehicle</a>
+        <% } %>
 
         <table class="admin-table">
             <thead>
@@ -10,6 +13,7 @@
                     <th>Vehicle</th>
                     <th>Price</th>
                     <th>Category</th>
+                    <th>Availability</th>
                     <th></th>
                 </tr>
             </thead>
@@ -19,11 +23,24 @@
                         <td><%= v.year %> <%= v.make %> <%= v.model %></td>
                         <td>$<%= v.price %></td>
                         <td><%= v.category_name || 'Uncategorized' %></td>
-                        <td><a href="/dashboard/vehicles/<%= v.id %>/edit">Edit</a></td>
+                        <td><%= v.is_available ? 'Available' : 'Unavailable' %></td>
+                        <td>
+                            <a href="/dashboard/vehicles/<%= v.id %>/edit">Edit</a>
+                            <% if (user && user.role === 'admin') { %>
+                                <form action="/dashboard/vehicles/<%= v.id %>/delete" method="POST" style="display: inline;"
+                                    onsubmit="return confirm('Delete this vehicle? Its reviews and images are deleted too, and any service requests for it become general requests.');">
+                                    <button type="submit" class="btn-small">Delete</button>
+                                </form>
+                            <% } %>
+                        </td>
                     </tr>
                 <% }); %>
             </tbody>
         </table>
+
+        <% if (vehicles.length === 0) { %>
+            <p>No vehicles in the inventory.</p>
+        <% } %>
     </div>
 </main>
 <%- include('../partials/footer') %>

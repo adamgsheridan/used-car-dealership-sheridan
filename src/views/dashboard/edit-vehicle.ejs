@@ -3,41 +3,54 @@
     <div class="auth-form">
         <h1>Edit Vehicle</h1>
 
-        <% if (error) { %>
+        <% errors.forEach(error => { %>
             <p class="form-error"><%= error %></p>
-        <% } %>
+        <% }); %>
 
         <form action="/dashboard/vehicles/<%= vehicle.id %>/edit" method="POST">
-            <label for="make">Make</label>
-            <input type="text" id="make" name="make" value="<%= vehicle.make %>" required>
-
-            <label for="model">Model</label>
-            <input type="text" id="model" name="model" value="<%= vehicle.model %>" required>
-
-            <label for="year">Year</label>
-            <input type="number" id="year" name="year" value="<%= vehicle.year %>" required>
-
-            <label for="price">Price</label>
-            <input type="number" step="0.01" id="price" name="price" value="<%= vehicle.price %>" required>
-
-            <label for="mileage">Mileage</label>
-            <input type="number" id="mileage" name="mileage" value="<%= vehicle.mileage %>">
-
-            <label for="categoryId">Category</label>
-            <select name="categoryId" id="categoryId">
-                <option value="">Uncategorized</option>
-                <% categories.forEach(cat => { %>
-                    <option value="<%= cat.id %>" <%= vehicle.category_id === cat.id ? 'selected' : '' %>>
-                        <%= cat.name %>
-                    </option>
-                <% }); %>
-            </select>
-
-            <label for="description">Description</label>
-            <textarea name="description" id="description"><%= vehicle.description %></textarea>
-
+            <%- include('../partials/vehicle-form-fields', { values, categories, showImageUrl: false }) %>
             <button type="submit" class="btn">Save Changes</button>
         </form>
+        <p><a href="/dashboard/vehicles">Back to vehicles</a></p>
+
+        <% if (user && user.role === 'admin') { %>
+            <hr>
+            <h2>Images</h2>
+
+            <% if (imageError) { %>
+                <p class="form-error"><%= imageError %></p>
+            <% } %>
+
+            <% if (images.length === 0) { %>
+                <p>No images yet. The placeholder is shown instead.</p>
+            <% } %>
+
+            <% images.forEach(image => { %>
+                <div class="request-card">
+                    <img src="<%= image.image_url %>" alt="Vehicle image" style="max-width: 200px;">
+                    <p class="text-secondary">
+                        <%= image.image_url %>
+                        <% if (image.is_primary) { %><strong>(primary)</strong><% } %>
+                    </p>
+                    <% if (!image.is_primary) { %>
+                        <form action="/dashboard/vehicles/<%= vehicle.id %>/images/<%= image.id %>/primary" method="POST" style="display: inline;">
+                            <button type="submit" class="btn-small">Make primary</button>
+                        </form>
+                    <% } %>
+                    <form action="/dashboard/vehicles/<%= vehicle.id %>/images/<%= image.id %>/delete" method="POST" style="display: inline;"
+                        onsubmit="return confirm('Remove this image?');">
+                        <button type="submit" class="btn-small">Remove</button>
+                    </form>
+                </div>
+            <% }); %>
+
+            <form action="/dashboard/vehicles/<%= vehicle.id %>/images" method="POST">
+                <label for="newImageUrl">Add an image by URL</label>
+                <input type="text" id="newImageUrl" name="imageUrl" required maxlength="255"
+                    placeholder="/images/vehicles/example.jpg or https://...">
+                <button type="submit" class="btn">Add Image</button>
+            </form>
+        <% } %>
     </div>
 </main>
 <%- include('../partials/footer') %>

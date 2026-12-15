@@ -1,0 +1,51 @@
+<%- include('../partials/header') %>
+<main>
+    <div class="dashboard">
+        <h1>Manage Categories</h1>
+        <a href="/dashboard" class="btn">Back to Dashboard</a>
+
+        <% if (error) { %>
+            <p class="form-error"><%= error %></p>
+        <% } %>
+
+        <form action="/dashboard/categories" method="POST" class="review-form">
+            <label for="name">New category</label>
+            <input type="text" id="name" name="name" required maxlength="50">
+            <button type="submit" class="submit-btn">Add Category</button>
+        </form>
+
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Vehicles</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <% categories.forEach(category => { %>
+                    <tr>
+                        <td>
+                            <form action="/dashboard/categories/<%= category.id %>/edit" method="POST">
+                                <input type="text" name="name" value="<%= category.name %>" required maxlength="50">
+                                <button type="submit" class="btn-small">Rename</button>
+                            </form>
+                        </td>
+                        <td><%= category.vehicle_count %></td>
+                        <td>
+                            <form action="/dashboard/categories/<%= category.id %>/delete" method="POST"
+                                onsubmit="return confirm('Delete this category? Its vehicles are kept and become uncategorized.');">
+                                <button type="submit" class="btn-small">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+
+        <% if (categories.length === 0) { %>
+            <p>No categories yet.</p>
+        <% } %>
+    </div>
+</main>
+<%- include('../partials/footer') %>

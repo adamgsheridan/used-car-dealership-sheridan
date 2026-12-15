@@ -1,9 +1,16 @@
 import express from 'express';
 import { showHome, showFinancing, showTradein, showAbout } from './pages.js';
-import { showInventory, showVehicleDetail, showManageVehicles, showEditVehicleForm, handleEditVehicle } from './vehicles.js';
+import {
+    showInventory, showVehicleDetail, showManageVehicles, showEditVehicleForm, handleEditVehicle,
+    showNewVehicleForm, handleCreateVehicle, handleDeleteVehicle,
+    handleAddImage, handleDeleteImage, handleSetPrimaryImage
+} from './vehicles.js';
+import {
+    showManageCategories, handleCreateCategory, handleRenameCategory, handleDeleteCategory
+} from './categories.js';
 import { showSignupForm, handleSignup, showLoginForm, handleLogin, handleLogout } from './auth.js';
 import { submitReview, removeReview } from './reviews.js';
-import { isLoggedIn, isEmployee } from '../middleware/auth.js';
+import { isLoggedIn, isEmployee, isAdmin } from '../middleware/auth.js';
 import { showServiceRequestForm, handleServiceRequest, showMyServiceRequests, showManageServiceRequests, handleUpdateStatus, showServiceRequestDetail, handleAddNote } from './serviceRequests.js';
 import { showContactForm, handleContactForm, showContactMessages, handleToggleMessageRead } from './contact.js';
 import { showDashboardHome } from './dashboard.js';
@@ -31,8 +38,18 @@ router.get('/contact', showContactForm);
 router.post('/contact', handleContactForm);
 router.get('/dashboard', isEmployee, showDashboardHome);
 router.get('/dashboard/vehicles', isEmployee, showManageVehicles);
+router.get('/dashboard/vehicles/new', isAdmin, showNewVehicleForm);
+router.post('/dashboard/vehicles', isAdmin, handleCreateVehicle);
 router.get('/dashboard/vehicles/:id/edit', isEmployee, showEditVehicleForm);
 router.post('/dashboard/vehicles/:id/edit', isEmployee, handleEditVehicle);
+router.post('/dashboard/vehicles/:id/delete', isAdmin, handleDeleteVehicle);
+router.post('/dashboard/vehicles/:id/images', isAdmin, handleAddImage);
+router.post('/dashboard/vehicles/:id/images/:imageId/delete', isAdmin, handleDeleteImage);
+router.post('/dashboard/vehicles/:id/images/:imageId/primary', isAdmin, handleSetPrimaryImage);
+router.get('/dashboard/categories', isAdmin, showManageCategories);
+router.post('/dashboard/categories', isAdmin, handleCreateCategory);
+router.post('/dashboard/categories/:id/edit', isAdmin, handleRenameCategory);
+router.post('/dashboard/categories/:id/delete', isAdmin, handleDeleteCategory);
 router.get('/dashboard/reviews', isEmployee, showModerateReviews);
 router.post('/dashboard/reviews/:reviewId/delete', isEmployee, moderateDeleteReview);
 router.get('/dashboard/service-requests-admin', isEmployee, showManageServiceRequests);

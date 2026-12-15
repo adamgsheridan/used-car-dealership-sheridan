@@ -1,0 +1,17 @@
+<%- include('../partials/header') %>
+<main>
+    <div class="auth-form">
+        <h1>Add Vehicle</h1>
+
+        <% errors.forEach(error => { %>
+            <p class="form-error"><%= error %></p>
+        <% }); %>
+
+        <form action="/dashboard/vehicles" method="POST">
+            <%- include('../partials/vehicle-form-fields', { values, categories, showImageUrl: true }) %>
+            <button type="submit" class="btn">Add Vehicle</button>
+        </form>
+        <p><a href="/dashboard/vehicles">Cancel</a></p>
+    </div>
+</main>
+<%- include('../partials/footer') %>

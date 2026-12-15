@@ -27,6 +27,7 @@
                     </a>
                     <p class="text-secondary"> <%= vehicle.category_name || 'Uncategorized' %></p>
                     <p>$<%= vehicle.price %></p>
+                    <% if (!vehicle.is_available) { %><span class="status-badge status-cancelled">Unavailable</span><% } %>
                     <p><%= vehicle.description %></p>
                 </div>
             <% }); %>
