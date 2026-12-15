@@ -11,6 +11,7 @@ import {
 import { showSignupForm, handleSignup, showLoginForm, handleLogin, handleLogout } from './auth.js';
 import { submitReview, removeReview, showEditReviewForm, handleEditReview } from './reviews.js';
 import { isLoggedIn, isEmployee, isAdmin } from '../middleware/auth.js';
+import { rateLimit } from '../middleware/rateLimit.js';
 import { showServiceRequestForm, handleServiceRequest, showMyServiceRequests, showManageServiceRequests, handleUpdateStatus, showServiceRequestDetail, handleAddNote } from './serviceRequests.js';
 import { showManageUsers, handleChangeRole } from './users.js';
 import { showContactForm, handleContactForm, showContactMessages, handleToggleMessageRead } from './contact.js';
@@ -19,15 +20,20 @@ import { showModerateReviews, moderateDeleteReview } from './reviews.js';
 
 const router = express.Router();
 
+const MINUTE = 60 * 1000;
+const loginLimiter = rateLimit({ windowMs: 15 * MINUTE, max: 20 });
+const signupLimiter = rateLimit({ windowMs: 60 * MINUTE, max: 10 });
+const contactLimiter = rateLimit({ windowMs: 60 * MINUTE, max: 10 });
+
 router.get('/', showHome);
 router.get('/inventory', showInventory);
 router.get('/financing', showFinancing);
 router.get('/tradein', showTradein);
 router.get('/about', showAbout);
 router.get('/signup', showSignupForm);
-router.post('/signup', handleSignup);
+router.post('/signup', signupLimiter, handleSignup);
 router.get('/login', showLoginForm);
-router.post('/login', handleLogin);
+router.post('/login', loginLimiter, handleLogin);
 router.post('/logout', handleLogout);
 router.get('/vehicle/:id', showVehicleDetail);
 router.post('/vehicle/:id/reviews', isLoggedIn, submitReview);
@@ -38,7 +44,7 @@ router.get('/service-requests', isLoggedIn, showServiceRequestForm);
 router.post('/service-requests', isLoggedIn, handleServiceRequest);
 router.get('/dashboard/service-requests', isLoggedIn, showMyServiceRequests);
 router.get('/contact', showContactForm);
-router.post('/contact', handleContactForm);
+router.post('/contact', contactLimiter, handleContactForm);
 router.get('/dashboard', isEmployee, showDashboardHome);
 router.get('/dashboard/vehicles', isEmployee, showManageVehicles);
 router.get('/dashboard/vehicles/new', isAdmin, showNewVehicleForm);

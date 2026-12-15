@@ -1,20 +1,31 @@
 import { createContactMessage, getAllContactMessages, setContactMessageRead } from '../models/contact.js';
+import { validateContact } from '../utils/contactValidation.js';
+import { parseId } from '../utils/serviceStatus.js';
 
 export function showContactForm(req, res) {
-    res.render('contact', {error: null, success: false });
+    res.render('contact', {
+        errors: [],
+        success: false,
+        values: { name: '', email: '', message: '' }
+    });
 }
 
 export async function handleContactForm(req, res, next) {
     try {
-        const { name, email, message } = req.body;
+        const { errors, data, formValues } = validateContact(req.body);
 
-        if (!name || !email || !message || message.trim().length === 0) {
-            return res.render('contact', {error: 'All fields are required.', success: false });
+        if (errors.length > 0) {
+            return res.status(400).render('contact', { errors, success: false, values: formValues });
         }
 
-        await createContactMessage({ name, email, message: message.trim() });
+        await createContactMessage(data);
 
-        res.render('contact', { error: null, success: true });
+        // The form is shown empty again after a successful send.
+        res.render('contact', {
+            errors: [],
+            success: true,
+            values: { name: '', email: '', message: '' }
+        });
     } catch (err) {
         next(err);
     }
@@ -31,8 +42,8 @@ export async function showContactMessages(req, res, next) {
 
 export async function handleToggleMessageRead(req, res, next) {
     try {
-        const id = Number(req.params.id);
-        if (!Number.isInteger(id)) {
+        const id = parseId(req.params.id);
+        if (!id) {
             return res.status(404).render('errors/404');
         }
 

@@ -6,6 +6,7 @@ import {
     deleteCategory
 } from '../models/categories.js';
 import { parseId } from '../utils/serviceStatus.js';
+import { cleanText } from '../utils/text.js';
 
 const MAX_NAME_LENGTH = 50;
 
@@ -37,7 +38,7 @@ export async function showManageCategories(req, res, next) {
 
 export async function handleCreateCategory(req, res, next) {
     try {
-        const name = (req.body.name || '').trim();
+        const name = cleanText(req.body.name);
         const error = await checkName(name);
 
         if (error) {
@@ -58,7 +59,7 @@ export async function handleRenameCategory(req, res, next) {
             return res.status(404).render('errors/404');
         }
 
-        const name = (req.body.name || '').trim();
+        const name = cleanText(req.body.name);
         const error = await checkName(name, id);
 
         if (error) {

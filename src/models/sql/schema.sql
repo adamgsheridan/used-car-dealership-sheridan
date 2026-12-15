@@ -111,3 +111,12 @@ FROM service_requests sr
 WHERE NOT EXISTS (
     SELECT 1 FROM service_request_history h WHERE h.service_request_id = sr.id
 );
+
+-- Login sessions (used by models/sessionStore.js).
+CREATE TABLE IF NOT EXISTS session (
+    sid    VARCHAR     PRIMARY KEY,
+    sess   JSON        NOT NULL,
+    expire TIMESTAMPTZ NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_session_expire ON session(expire);

@@ -1,4 +1,5 @@
 import { parseId } from './serviceStatus.js';
+import { cleanText } from './text.js';
 
 const MAX_YEAR = new Date().getFullYear() + 1;
 
@@ -6,7 +7,7 @@ const MAX_YEAR = new Date().getFullYear() + 1;
 const IMAGE_URL_PATTERN = /^(\/images\/[A-Za-z0-9_\-./]+|https?:\/\/[^\s]+)$/;
 
 export function validateImageUrl(value) {
-    const url = (value || '').trim();
+    const url = cleanText(value);
 
     if (url.length === 0) {
         return { url: '', error: null };
@@ -27,12 +28,12 @@ export function validateImageUrl(value) {
 export function validateVehicleInput(body, validCategoryIds) {
     const errors = [];
 
-    const make = (body.make || '').trim();
-    const model = (body.model || '').trim();
-    const description = (body.description || '').trim();
-    const yearText = String(body.year ?? '').trim();
-    const priceText = String(body.price ?? '').trim();
-    const mileageText = String(body.mileage ?? '').trim();
+    const make = cleanText(body.make);
+    const model = cleanText(body.model);
+    const description = cleanText(body.description);
+    const yearText = cleanText(body.year);
+    const priceText = cleanText(body.price);
+    const mileageText = cleanText(body.mileage);
 
     if (make.length === 0 || make.length > 50) {
         errors.push('Make is required and must be 50 characters or fewer.');
@@ -63,8 +64,9 @@ export function validateVehicleInput(body, validCategoryIds) {
     }
 
     let categoryId = null;
-    if (body.categoryId) {
-        categoryId = parseId(body.categoryId);
+    const categoryText = cleanText(body.categoryId);
+    if (categoryText) {
+        categoryId = parseId(categoryText);
         if (!categoryId || !validCategoryIds.includes(categoryId)) {
             errors.push('Please choose a category from the list.');
             categoryId = null;
@@ -85,15 +87,15 @@ export function validateVehicleInput(body, validCategoryIds) {
         },
         // What to put back in the form so the user does not lose their input.
         formValues: {
-            make: body.make || '',
-            model: body.model || '',
+            make,
+            model,
             year: yearText,
             price: priceText,
             mileage: mileageText,
-            description: body.description || '',
-            categoryId: body.categoryId || '',
+            description,
+            categoryId: categoryText,
             isAvailable: body.isAvailable === 'on',
-            imageUrl: body.imageUrl || ''
+            imageUrl: image.url
         }
     };
 }

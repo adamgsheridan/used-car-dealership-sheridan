@@ -44,7 +44,7 @@ async function findOwnReview(req, res) {
     }
 
     if (review.user_id !== req.session.user.id) {
-        res.status(403).send('Forbidden');
+        res.status(403).render('errors/403');
         return null;
     }
 
@@ -105,7 +105,7 @@ export async function removeReview(req, res, next) {
         }
 
         if (review.user_id !== req.session.user.id && req.session.user.role !== 'admin') {
-            return res.status(403).send('Forbidden');
+            return res.status(403).render('errors/403');
         }
 
         await deleteReview(reviewId);

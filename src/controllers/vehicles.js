@@ -12,11 +12,13 @@ import {
 } from '../models/vehicles.js';
 import { getReviewsByVehicleId } from '../models/reviews.js';
 import { parseId } from '../utils/serviceStatus.js';
+import { cleanText } from '../utils/text.js';
 import { validateVehicleInput, validateImageUrl } from '../utils/vehicleValidation.js';
 
 export async function showInventory(req, res, next) {
     try {
-        const { category } = req.query;
+        // Anything that is not a single clean name (such as a repeated ?category=a&category=b) is ignored.
+        const category = cleanText(req.query.category) || undefined;
         const vehicles = await getVehicles(category);
         const categories = await getAllCategories();
 

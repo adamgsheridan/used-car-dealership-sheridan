@@ -1,3 +1,5 @@
+import { cleanText } from './text.js';
+
 const MAX_COMMENT_LENGTH = 1000;
 
 // Checks the review form. Returns the cleaned values to save, the values to
@@ -5,8 +7,8 @@ const MAX_COMMENT_LENGTH = 1000;
 export function validateReviewInput(body) {
     const errors = [];
 
-    const ratingText = String(body.rating ?? '').trim();
-    const comment = (body.comment || '').trim();
+    const ratingText = cleanText(body.rating);
+    const comment = cleanText(body.comment);
     const rating = Number(ratingText);
 
     if (!/^[1-5]$/.test(ratingText)) {
@@ -22,6 +24,6 @@ export function validateReviewInput(body) {
     return {
         errors,
         data: { rating, comment },
-        formValues: { rating: ratingText || '5', comment: body.comment || '' }
+        formValues: { rating: ratingText || '5', comment }
     };
 }

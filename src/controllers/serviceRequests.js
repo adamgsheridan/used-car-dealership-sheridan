@@ -10,6 +10,7 @@ import {
 } from '../models/serviceRequests.js';
 import { getVehicles, getVehicleById } from '../models/vehicles.js';
 import { SERVICE_STATUSES, statusLabel, parseId } from '../utils/serviceStatus.js';
+import { cleanText } from '../utils/text.js';
 
 const MAX_TEXT_LENGTH = 1000;
 
@@ -26,7 +27,7 @@ export async function handleServiceRequest(req, res, next) {
     try {
         const { vehicleId, description } = req.body;
         const userId = req.session.user.id;
-        const text = (description || '').trim();
+        const text = cleanText(description);
 
         let error = null;
         let validVehicleId = null;
@@ -153,7 +154,7 @@ export async function handleAddNote(req, res, next) {
             return res.status(404).render('errors/404');
         }
 
-        const note = (req.body.note || '').trim();
+        const note = cleanText(req.body.note);
 
         if (note.length === 0) {
             return await renderRequestDetail(res, id, 'A note cannot be empty.');

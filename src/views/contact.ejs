@@ -8,19 +8,19 @@
             <p class="form-success">Thanks for reaching out! We'll get back to you soon.</p>
         <% } %>
 
-        <% if (error) { %>
+        <% errors.forEach(error => { %>
             <p class="form-error"><%= error %></p>
-        <% } %>
+        <% }); %>
 
         <form action="/contact" method="POST">
             <label for="name">Name</label>
-            <input type="text" id="name" name="name" required>
+            <input type="text" id="name" name="name" value="<%= values.name %>" required maxlength="100">
 
             <label for="email">Email</label>
-            <input type="email" id="email" name="email" required>
+            <input type="email" id="email" name="email" value="<%= values.email %>" required maxlength="100">
 
             <label for="message">Message</label>
-            <textarea name="message" id="message" required minlength="1"></textarea>
+            <textarea name="message" id="message" required minlength="1" maxlength="2000"><%= values.message %></textarea>
 
             <button type="submit" class="btn">Send Message</button>
         </form>

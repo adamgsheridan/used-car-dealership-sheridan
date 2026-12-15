@@ -44,8 +44,12 @@ export async function isEmployee(req, res, next) {
     try {
         const user = await getCurrentUser(req);
 
-        if (!user || !['employee', 'admin'].includes(user.role)) {
-            return res.status(403).send('Forbidden');
+        if (!user) {
+            return res.redirect('/login');
+        }
+
+        if (!['employee', 'admin'].includes(user.role)) {
+            return res.status(403).render('errors/403');
         }
 
         next();
@@ -58,8 +62,12 @@ export async function isAdmin(req, res, next) {
     try {
         const user = await getCurrentUser(req);
 
-        if (!user || user.role !== 'admin') {
-            return res.status(403).send('Forbidden');
+        if (!user) {
+            return res.redirect('/login');
+        }
+
+        if (user.role !== 'admin') {
+            return res.status(403).render('errors/403');
         }
 
         next();
